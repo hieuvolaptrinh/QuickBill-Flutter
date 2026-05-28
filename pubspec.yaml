@@ -15,6 +15,7 @@ dependencies:
   flutter_blue_plus: ^1.35.3
   provider: ^6.1.2
   intl: ^0.20.2
+  http: ^1.4.0
 
 dev_dependencies:
   flutter_test:

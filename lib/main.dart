@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'utils/database_config.dart';
 import 'viewmodels/bill_viewmodel.dart';
 import 'viewmodels/printer_viewmodel.dart';
-import 'views/home_screen.dart';
+import 'viewmodels/product_viewmodel.dart';
+import 'views/main_shell.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Khởi tạo database (tạo bảng nếu chưa có)
+  try {
+    await DatabaseConfig().initDatabase();
+  } catch (e) {
+    debugPrint('⚠️ Không thể kết nối database: $e');
+  }
+
   runApp(const QuickBillApp());
 }
 
@@ -18,6 +28,7 @@ class QuickBillApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => BillViewModel()),
         ChangeNotifierProvider(create: (_) => PrinterViewModel()),
+        ChangeNotifierProvider(create: (_) => ProductViewModel()),
       ],
       child: MaterialApp(
         title: 'QuickBill',
@@ -45,7 +56,7 @@ class QuickBillApp extends StatelessWidget {
             isDense: true,
           ),
         ),
-        home: const HomeScreen(),
+        home: const MainShell(),
       ),
     );
   }
